@@ -27,20 +27,31 @@ Everything in `Notes/` and `Code/` is my own writing and implementation: chapter
 Based on my progress through the book, roughly in order:
 
 -[X]     Terminal basics, Homebrew, Ollama setup
+
 -[]     First local LLM converstaion (Gemma 3 4B)
+
 -[]     Python virtual environments + Ollama Python API
+
 -[]     Streaming CLI chatbot
+
 -[]     Streamlit web UI
+
 -[]     Voice input: mic capture + MLX Whisper transcription
+
 -[]     Full voice-enabled chat app
+
 -[]     Session state, chat history, and context management
+
 -[]     Model comparison + custom MOdelfile personalities
+
 -[]     RAG with ChromaDB
 
 ## Repo Layout
 
 ├──Notes/           Chapter notes and takeaways
+
 ├──Code/            Scripts and apps, organized by milestone
+
 └──Models/          Local model storage (weights not tracked in Git)
 
 Model weights live outside Git on purpose; they're gigabytes of binary.
@@ -52,15 +63,20 @@ Requirements: Mac (Applie Silicon ideal), macOS Ventura+, 16 GB RAM recommended.
 
     bash
 git clone https://github.com/mwilliams-us/local_ai.git
+
 cd local_ai
 
 # Install Ollama (if needed)
 brew install ollama
+
 ollama serve            # in one terminal
+
 ollama pull gemma3:4b   # in another
 
 # Python environment
 python3 -m venv .venv
+
 source .venv/bin/activate
+
 pip install ollama streamlit
 
