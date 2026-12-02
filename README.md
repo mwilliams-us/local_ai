@@ -26,7 +26,7 @@ Everything in `Notes/` and `Code/` is my own writing and implementation: chapter
 
 Based on my progress through the book, roughly in order:
 
--[]     Terminal basics, Homebrew, Ollama setup
+-[X]     Terminal basics, Homebrew, Ollama setup
 -[]     First local LLM converstaion (Gemma 3 4B)
 -[]     Python virtual environments + Ollama Python API
 -[]     Streaming CLI chatbot
