@@ -1,0 +1,45 @@
+================================================================
+CHAPTER 3 — Installing and Setting Up Ollama
+================================================================
+
+
+WHAT OLLAMA IS 
+- Not just a CLI app. It's a SERVER PROCESS, same architecture
+  as a web server (nginx/Apache).
+- Analogy: nginx listens on port 80 and serves web pages.
+  Ollama listens on port 11434 and serves LLM responses.
+- Client/server split:
+    * server: "ollama serve" -> loads models into RAM, waits
+      for requests, generates responses
+    * client: "ollama run", Python scripts, curl, my future
+      Streamlit app -> send requests, receive output
+- Big consequence: model lives in the SERVER's memory, shared
+  by ALL clients. One model loaded, many consumers.
+
+
+INSTALL (macOS)
+- brew install ollama
+- verify: "ollama --version"
+  
+
+RUNNING IT
+- ollama serve      (starts the server; port 11434)
+- on a Mac, the Ollama app also runs a background service,
+  so sometimes the server is ALREADY running and a second
+  "ollama serve" fails with "port in use" -> that's not a bug,
+  it means the service is up
+- quick health check:
+    curl http://localhost:11434
+  -> "Ollama is running" means the server answers
+
+
+WHY THIS MATTERS FOR MY PROJECT
+- Any program that speaks HTTP can be a client -> the Python
+  "ollama" library is just a wrapper around HTTP calls
+- Explains the classic error "connection refused on port 11434":
+  nobody is listening (server not started) - same as a website
+  being down
+- Pattern to remember: decouple heavy inference behind a
+  service API. Same shape as production AI serving (GPU cluster
+  behind a load balancer) - just smaller.
+
