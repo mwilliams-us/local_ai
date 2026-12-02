@@ -1,0 +1,20 @@
+# Model weights - too big for Git, re-download via scripts
+Models/
+
+# Environment & secrets
+.env
+.env.*
+*.key
+
+# macOS noise
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor clutter
+.vscode/
+.idea/
