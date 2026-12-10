@@ -38,3 +38,10 @@ One-liner: stream ships, flush displays.
 Also: end="" (no newline per chunk) + bare print() at the end (clean prompt line) complete the typing effect.
 
 Streaming doesn't change the total time to generate, but makes the UX feel more natural. 
+
+Conversation history limits (§7.4.5, p. 112)
+
+History is limited by the model's context window. gemma3:4b supports 128K tokens (check with ollama show gemma3:4b), though the context Ollama allocates can be lower depending on settings and available memory.
+If the limit is exceeded, the model starts "forgetting" previous conversation.
+History is NOT persistent: it lives in the script's memory and ends with the chat. Closing the window or typing quit destroys it.
+Adding persistent memory is covered later (ch. 11 context management; exercise 5's chat_log.txt logger is the first step).
