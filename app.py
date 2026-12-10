@@ -1,36 +1,15 @@
 import streamlit as st
 
-st.title("Main Title")
-st.header("Section Header")
-st.subheader("Subsection")
-st.write("General purpose text")
-st.markdown("**Bold** and *italic*")
-st.code("print('hello')", language="python")
+col1, col2, col3 = st.columns(3)
 
-# Single-line text
-name = st.text_input("Your name:")
+with col1:
+    st.write("Column 1")
+    st.metric("Temperature", "72F", "1.2F")
 
-# Multi-line text
-bio = st.text_area("Tell us about yourself:")
+with col2:
+    st.write("Column 2")
+    st.metric("Wind", "9 mph", "-8%")
 
-# Number input
-age = st.number_input("Your age: ", min_value=0, max_value=150, value=25)
-
-with st.sidebar:
-    st.header("Settings")
-    model = st.selectbox("Model:", ["gemma3:4b", "phi3:mini"])
-    temperature = st.slider("Temperature:", 0.0, 2.0, 0.7)
-
-# Checkbox
-agree = st.checkbox("I agree to the terms")
-
-# Radio buttons
-choice = st.radio("Preferred language:", ["English", "Italian", "French"])
-
-
-if st.button("Generate"):
-    st.write("Generating response...")
-    # Do something here
-
-if st.button("Clear"):
-    st.write("Cleared!")
+with col3:
+    st.write("Column 3")
+    st.metric("Humidity", "86%", "4%")
