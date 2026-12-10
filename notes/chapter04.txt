@@ -1,0 +1,39 @@
+================================================================
+CHAPTER 4 — Downloading an LLM and having first conversation
+================================================================
+
+
+1B-3B size models need ~2-4GB RAM and good for simple chatbot
+
+7b-9B needs ~5-8GB, better conversation and code help
+
+13B-14B needs 10-16GB and can handle comple analysis or detailed writing
+
+27B-32B needs 20-32GB for advanced reasoning & professional tasks
+
+70B+, 40GB+, research 
+
+_________________________________________________________
+
+Quantization is a form of compression. sacrifices quality to squeeze a model onto a machine
+
+
+
+Essential Ollama commands for model management
+Command				What it does			Example
+
+ollama pull <model>		Download a model		ollama pull gemma3:4b
+
+ollama run <model>		Start an interactive chat	ollama run gemma3:4b
+
+ollama run <model> "text"	Ask a one-shot question		ollama run gemma3:4b "Hello"
+
+ollama list			List downloaded models		ollama list
+
+ollama ps			Show running models		ollama ps
+
+ollama show <model>		Show model details		ollama show gemma3:4b
+
+ollama rm <model>		Delete a model			ollama rm gemma3:4b
+
+ollama help			Show all commands		ollama help
