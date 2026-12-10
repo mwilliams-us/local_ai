@@ -1,8 +1,9 @@
 import streamlit as st
 
-st.title("Greeting App")
+st.title("Main Title")
+st.header("Section Header")
+st.subheader("Subsection")
+st.write("General purpose text")
+st.markdown("**Bold** and *italic*")
+st.code("print('hello')", language="python")
 
-name = st.text_input("What is your name?")
-
-if name:
-    st.write(f"Hello, {name}! Welcome to the world of Streamlit.")
