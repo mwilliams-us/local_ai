@@ -5,6 +5,8 @@ Models/
 .env
 .env.*
 *.key
+recording.wav
+
 
 # macOS noise
 .DS_Store
